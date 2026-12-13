@@ -1,16 +1,9 @@
-# aclub
+# ACLUB
 
-A new Flutter project.
+**Type:** Student project · Flutter + Node.js
 
-## Getting Started
+An app for exploring college clubs and events. The repository contains Flutter screens and server-side club and event routes.
 
-This project is a starting point for a Flutter application.
+## Where to start
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Start with [lib](lib/), [Backend](Backend/) and [pubspec.yaml](pubspec.yaml). The older [ACLUB app demo](https://github.com/SnvvSuchandraEtti/ACLUBAPPDEMO) is a separate snapshot. A full local setup needs a compatible Flutter SDK and separately configured backend; no hosted demo is listed.
