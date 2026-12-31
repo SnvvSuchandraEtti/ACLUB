@@ -1,34 +1,41 @@
-# ACLUB — College Club Management System
+<p align="center">
+  <img src="assets/hero-banner.svg" alt="ACLUB — Campus Club Management System" width="100%" />
+</p>
 
-**Type:** Full-Stack Mobile App (Flutter + Node.js/Express + MongoDB)
-
-ACLUB is a campus club discovery and event coordination platform built for student organizations at Aditya University. It pairs a **Flutter** mobile client with an **Express + MongoDB** REST API covering clubs, events, registrations, users, and feedback.
+<p align="center">
+  <strong>Campus Club Discovery &amp; Event Platform · Flutter + Node.js/Express + MongoDB</strong><br />
+  <sub>
+    <a href="#what-it-is">What It Is</a> ·
+    <a href="#club-marks-repo-assets">Club Marks</a> ·
+    <a href="#what-it-has">What It Has</a> ·
+    <a href="#what-it-does-api-routes">API Routes</a> ·
+    <a href="#how-it-works">How It Works</a> ·
+    <a href="#run-locally">Run Locally</a>
+  </sub>
+</p>
 
 > [!IMPORTANT]
-> **Security Note:** A legacy `Backend/.env` file previously committed to this public repository was untracked on the `upgrade` branch and replaced with [`Backend/.env.example`](Backend/.env.example). Any database credentials present in prior git history should be rotated immediately.
+> **Security Note:** A legacy `Backend/.env` file previously committed to this public repo was untracked from `main` (verified HTTP 404 on GitHub) and replaced with [`Backend/.env.example`](Backend/.env.example) + updated [`.gitignore`](Backend/.gitignore). Any credentials present in prior git history should be rotated immediately.
 
-## Participating Club Marks (Repository Assets)
+---
 
-| GDG | LEO | NSS | RED | ROT | SAC |
-| :-: | :-: | :-: | :-: | :-: | :-: |
-| <img src="clublogo/GDG.png" alt="GDG" width="56" /> | <img src="clublogo/LEO.png" alt="LEO" width="56" /> | <img src="clublogo/NSS.png" alt="NSS" width="56" /> | <img src="clublogo/RED.png" alt="RED" width="56" /> | <img src="clublogo/ROT.png" alt="ROT" width="56" /> | <img src="clublogo/SAC.png" alt="SAC" width="56" /> |
+## What It Is
 
-## Architecture
+**ACLUB** is a student club discovery, event registration, and campus organization management platform built for **Aditya University**. It connects a **Flutter** mobile application with a **Node.js / Express / MongoDB** API designed around six campus clubs (`GDG`, `LEO`, `NSS`, `RED`, `ROT`, `SAC`).
 
-```mermaid
-flowchart LR
-    App["Flutter Mobile Client\n(lib/, clublogo/, assets/)"] -->|REST JSON| API["Express.js Server\n(Backend/index.js)"]
-    API --> ClubRouter["club_router.js\n(/create-club, /get-all-clubs, ...)"]
-    API --> EventRouter["event_router.js\n(/create-event, /register-event, ...)"]
-    API --> UserRouter["user_router.js\n(/add-user, /user-details, ...)"]
-    ClubRouter --> DB[(MongoDB via Mongoose)]
-    EventRouter --> DB
-    UserRouter --> DB
-```
+## Club Marks (Repo Assets)
 
-## Backend API Endpoints
+| ACLUB | University | GDG | LEO | NSS | RED | ROT | SAC |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="assets/logo/ACLUB.png" alt="ACLUB Logo" width="48" /> | <img src="assets/logo/university_logo.png" alt="University Logo" width="48" /> | <img src="clublogo/GDG.png" alt="GDG" width="48" /> | <img src="clublogo/LEO.png" alt="LEO" width="48" /> | <img src="clublogo/NSS.png" alt="NSS" width="48" /> | <img src="clublogo/RED.png" alt="RED" width="48" /> | <img src="clublogo/ROT.png" alt="ROT" width="48" /> | <img src="clublogo/SAC.png" alt="SAC" width="48" /> |
 
-Source routers live under `Backend/routers/`. Note that `Backend/index.js` mounts `clubRouter` at `/`; `event_router.js` and `user_router.js` are also defined in `Backend/routers/`.
+## What It Has
+
+- **Flutter Mobile Client (`lib/`, `android/`, `ios/`):** Club browsing, events, registration screens, onboarding, and dashboards.
+- **Express Backend (`Backend/`):** Modular `controllers/`, `models/`, `routers/` (`club_router.js`, `event_router.js`, `user_router.js`), `connections.js`, and safe `.env.example`.
+- **Six Participating Club Marks (`clublogo/`):** Original PNG assets for `GDG`, `LEO`, `NSS`, `RED`, `ROT`, and `SAC`.
+
+## What It Does (API Routes)
 
 | Router | Method | Route | Handler |
 | :--- | :---: | :--- | :--- |
@@ -36,66 +43,43 @@ Source routers live under `Backend/routers/`. Note that `Backend/index.js` mount
 | `club_router.js` | `PATCH` | `/update-club` | `handleUpdateClub` |
 | `club_router.js` | `DELETE` | `/delete-club` | `handleDeleteClub` |
 | `club_router.js` | `GET` | `/get-all-clubs` | `handleGetAllClubs` |
-| `event_router.js` | `POST` | `/create-event` | `handleCreateEvent` |
-| `event_router.js` | `PATCH` | `/update-event` | `handleUpdateEvent` |
-| `event_router.js` | `DELETE` | `/delete-event` | `handleDeleteEvent` |
-| `event_router.js` | `GET` | `/registered-users` | `handleRegisteredUsers` |
-| `event_router.js` | `GET` | `/event-feedback` | `handleGetEventFeedback` |
-| `event_router.js` | `POST` | `/register-event` | `handleRegisterEvent` |
-| `event_router.js` | `POST` | `/add-feedback` | `handleAddFeedback` |
-| `user_router.js` | `POST` | `/add-user` | `handleAddUser` |
-| `user_router.js` | `GET` | `/user-details` | `handleUserDetials` |
-| `user_router.js` | `PATCH` | `/update-user` | `handleUpdateUser` |
-| `user_router.js` | `DELETE` | `/delete-user` | `handleDeleteUser` |
-| `user_router.js` | `GET` | `/all-users` | `handleGetAllUsers` |
+| `event_router.js` | `POST` | `/create-event`, `/register-event`, `/add-feedback` | Event creation, registration & feedback |
+| `event_router.js` | `PATCH` / `DELETE` | `/update-event`, `/delete-event` | Event maintenance |
+| `event_router.js` | `GET` | `/registered-users`, `/event-feedback` | Roster & feedback inspection |
+| `user_router.js` | `POST` / `PATCH` / `DELETE` | `/add-user`, `/update-user`, `/delete-user` | User management |
+| `user_router.js` | `GET` | `/user-details`, `/all-users` | User directory |
 
-## Tech Stack
+## How It Works
 
-- **Mobile:** Flutter / Dart (`pubspec.yaml`, `lib/`, `android/`, `ios/`)
-- **Backend:** Node.js, Express, CORS, dotenv, Mongoose (`Backend/`)
-- **Database:** MongoDB (configured via `MONGO_DB_URL` environment variable)
-
-## Project Structure
-
-```text
-ACLUB/
-├── Backend/
-│   ├── index.js            # Express entrypoint (default port 5001)
-│   ├── connections.js      # MongoDB connection helper
-│   ├── controllers/        # Business logic handlers
-│   ├── models/             # Mongoose schemas
-│   ├── routers/            # club_router.js, event_router.js, user_router.js
-│   ├── .env.example        # Safe environment variable template
-│   └── .gitignore          # Excludes node_modules/ and .env files
-├── clublogo/               # GDG, LEO, NSS, RED, ROT, SAC club logos
-├── lib/                    # Flutter application source
-├── assets/                 # In-app media assets
-└── pubspec.yaml            # Flutter package manifest
+```mermaid
+flowchart LR
+    App["Flutter Client\n(lib/ · clublogo/)"] -->|REST JSON| Server["Express API\n(Backend/index.js :5001)"]
+    Server --> Clubs["club_router.js"]
+    Server -. defined in routers/ .-> Events["event_router.js"]
+    Server -. defined in routers/ .-> Users["user_router.js"]
+    Clubs --> Mongo[(MongoDB via Mongoose)]
+    Events --> Mongo
+    Users --> Mongo
 ```
 
-## Setup & Local Run
-
-### 1. Backend API
+## Run Locally
 
 ```bash
+# 1. Backend
 cd Backend
 cp .env.example .env
-# Edit .env and set your own MONGO_DB_URL and PORT
+# Edit .env with your own MONGO_DB_URL and PORT
 npm install
 node index.js
-```
 
-### 2. Flutter Client
-
-```bash
+# 2. Flutter Client
+cd ..
 flutter pub get
 flutter run
 ```
 
-Point the Flutter API client to your local backend URL when testing on an emulator or device.
-
 ## Known Notes & Limitations
 
-- Root directory contains earlier prototype `.dart` and `.js` scratch files alongside the organized `lib/` and `Backend/` folders; those remain untouched for historical reference (original snapshot tagged `original-before-upgrade`).
-- `Backend/index.js` mounts `clubRouter` directly; wire `event_router.js` and `user_router.js` into `index.js` if you want all event and user routes active simultaneously on a single server.
-- `Backend/index.js` includes a keep-alive `fetch` interval targeting a Render deployment URL; disable or configure it for local offline development.
+- `Backend/index.js` mounts `clubRouter` directly; mount `event_router.js` and `user_router.js` if you want all endpoints served on one process.
+- `Backend/index.js` contains a keep-alive `fetch` interval for a Render deployment URL; disable for offline local work.
+- Root contains earlier prototype `.dart`/`.js` scratch files alongside the organized `lib/` and `Backend/` directories; preserved for history under tag `original-before-upgrade`.
